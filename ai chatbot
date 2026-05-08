@@ -1,0 +1,224 @@
+<!-- AI CHATBOT BUTTON -->
+<div class="chatbot-toggle" onclick="toggleChat()">
+  💬
+</div>
+
+<!-- CHATBOT BOX -->
+<div class="chatbot-box" id="chatbot">
+  
+  <div class="chat-header">
+    GenZ AI Assistant
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="bot-message">
+      👋 Hi! Welcome to GenZ College.<br>
+      Ask me about courses, admissions, or placements.
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <input type="text" id="userInput" placeholder="Ask something...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+</div>
+
+<style>
+
+/* CHATBOT BUTTON */
+
+.chatbot-toggle{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:60px;
+    height:60px;
+    background:linear-gradient(45deg,#6a11cb,#2575fc);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    cursor:pointer;
+    color:white;
+    box-shadow:0 0 20px rgba(106,17,203,0.7);
+    z-index:999;
+    transition:0.3s;
+}
+
+.chatbot-toggle:hover{
+    transform:scale(1.1);
+}
+
+/* CHATBOX */
+
+.chatbot-box{
+    position:fixed;
+    bottom:100px;
+    right:25px;
+    width:320px;
+    height:420px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px;
+    overflow:hidden;
+    display:none;
+    flex-direction:column;
+    z-index:999;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+
+.chat-header{
+    background:linear-gradient(45deg,#6a11cb,#2575fc);
+    color:white;
+    padding:15px;
+    font-weight:bold;
+    text-align:center;
+}
+
+/* BODY */
+
+.chat-body{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    color:white;
+    font-size:14px;
+}
+
+/* BOT MESSAGE */
+
+.bot-message{
+    background:rgba(255,255,255,0.1);
+    padding:10px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+/* USER MESSAGE */
+
+.user-message{
+    background:#2575fc;
+    padding:10px;
+    border-radius:12px;
+    margin-bottom:10px;
+    text-align:right;
+}
+
+/* INPUT AREA */
+
+.chat-input-area{
+    display:flex;
+    border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.chat-input-area input{
+    flex:1;
+    padding:12px;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:white;
+}
+
+.chat-input-area input::placeholder{
+    color:#ddd;
+}
+
+.chat-input-area button{
+    background:#6a11cb;
+    border:none;
+    color:white;
+    padding:12px 16px;
+    cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.chatbot-box{
+    width:90%;
+    right:5%;
+}
+
+}
+
+</style>
+
+<script>
+
+function toggleChat(){
+    const chatbot = document.getElementById("chatbot");
+
+    if(chatbot.style.display === "flex"){
+        chatbot.style.display = "none";
+    } else{
+        chatbot.style.display = "flex";
+    }
+}
+
+function sendMessage(){
+
+    const input = document.getElementById("userInput");
+    const chatBody = document.getElementById("chatBody");
+
+    const userText = input.value.trim();
+
+    if(userText === "") return;
+
+    // USER MESSAGE
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "user-message";
+    userMessage.innerHTML = userText;
+
+    chatBody.appendChild(userMessage);
+
+    // BOT RESPONSE
+
+    const botMessage = document.createElement("div");
+    botMessage.className = "bot-message";
+
+    let reply = "Please contact GenZ College for more information.";
+
+    const text = userText.toLowerCase();
+
+    if(text.includes("course")){
+        reply = "🎓 We offer Engineering, Arts, Science, AI, Robotics, MBA and more.";
+    }
+
+    else if(text.includes("admission")){
+        reply = "📝 Admissions are currently open for UG and PG courses.";
+    }
+
+    else if(text.includes("placement")){
+        reply = "💼 GenZ College provides placement support with top companies.";
+    }
+
+    else if(text.includes("fee")){
+        reply = "💰 Fee structure depends on the selected course.";
+    }
+
+    else if(text.includes("hello") || text.includes("hi")){
+        reply = "👋 Hello! Welcome to GenZ College.";
+    }
+
+    setTimeout(() => {
+
+        botMessage.innerHTML = reply;
+        chatBody.appendChild(botMessage);
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+    }, 500);
+
+    input.value = "";
+
+}
+
+</script>

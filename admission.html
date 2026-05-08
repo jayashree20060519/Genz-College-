@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admission Portal | GENZ COLLEGE</title>
+
+<!-- GOOGLE FONT -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- FONT AWESOME -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ===================================================== */
+/* GLOBAL */
+/* ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:black;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* ===================================================== */
+/* VIDEO BACKGROUND */
+/* ===================================================== */
+
+.bg-video{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:-2;
+}
+
+.overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.75);
+
+    z-index:-1;
+}
+
+/* ===================================================== */
+/* NAVBAR */
+/* ===================================================== */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+
+    width:100%;
+
+    padding:20px 50px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    z-index:999;
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:700;
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:25px;
+}
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:white;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* HERO */
+/* ===================================================== */
+
+.hero{
+
+    padding-top:150px;
+
+    text-align:center;
+
+    padding-bottom:50px;
+}
+
+.hero h1{
+
+    font-size:65px;
+
+    margin-bottom:15px;
+}
+
+.hero p{
+
+    color:#ddd;
+
+    font-size:18px;
+}
+
+/* ===================================================== */
+/* DEADLINE TIMER */
+/* ===================================================== */
+
+.timer-section{
+
+    text-align:center;
+
+    margin-bottom:40px;
+}
+
+.timer-box{
+
+    display:inline-block;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:20px 40px;
+
+    border-radius:20px;
+}
+
+.timer-box h2{
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* FORM CONTAINER */
+/* ===================================================== */
+
+.form-container{
+
+    width:90%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    margin-bottom:80px;
+}
+
+/* ===================================================== */
+/* PROGRESS BAR */
+/* ===================================================== */
+
+.progress-bar{
+
+    width:100%;
+
+    height:12px;
+
+    background:rgba(255,255,255,0.1);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:40px;
+}
+
+.progress{
+
+    width:25%;
+
+    height:100%;
+
+    background:linear-gradient(
+    45deg,
+    #6a11cb,
+    #2575fc
+    );
+}
+
+/* ===================================================== */
+/* FORM */
+/* ===================================================== */
+
+.form-step{
+
+    display:none;
+}
+
+.form-step.active{
+
+    display:block;
+}
+
+.input-group{
+
+    margin-bottom:25px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:500;
+}
+
+.input-group input,
+.input-group select{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.1);
+
+    color:white;
+}
+
+.input-group input::placeholder{
+
+    color:#ccc;
+}
+
+/* ===================================================== */
+/* BUTTONS */
+/* ===================================================== */
+
+.button-group{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:30px;
+}
+
+button{
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+    45deg,
+    #6a11cb,
+    #2575fc
+    );
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+}
+
+/* ===================================================== */
+/* SUCCESS POPUP */
+/* ===================================================== */
+
+.popup{
+
+    position:fixed;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(15px);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    display:none;
+
+    z-index:9999;
+}
+
+.popup h1{
+
+    color:#00ff99;
+
+    margin-bottom:15px;
+}
+
+/* ===================================================== */
+/* SCHOLARSHIP */
+/* ===================================================== */
+
+.scholarship-section{
+
+    padding:80px 50px;
+
+    text-align:center;
+}
+
+.scholarship-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.scholarship-card{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.scholarship-card:hover{
+
+    transform:translateY(-10px);
+}
+
+.scholarship-card i{
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+footer{
+
+    padding:30px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.05);
+}
+
+/* ===================================================== */
+/* MOBILE */
+/* ===================================================== */
+
+@media(max-width:768px){
+
+.navbar{
+
+    flex-direction:column;
+
+    gap:15px;
+
+    padding:20px;
+}
+
+.nav-links{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+}
+
+.hero h1{
+
+    font-size:42px;
+}
+
+.button-group{
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- VIDEO -->
+
+<video autoplay muted loop playsinline class="bg-video">
+
+<source src="college-video.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+
+GENZ COLLEGE
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="courses.html">COURSES</a>
+<a href="admission.html">ADMISSION</a>
+<a href="contact.html">CONTACT</a>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Admission Portal</h1>
+
+<p>
+Apply now and begin your futuristic career journey.
+</p>
+
+</section>
+
+<!-- TIMER -->
+
+<section class="timer-section">
+
+<div class="timer-box">
+
+<h2 id="countdown">
+
+Admissions Closing In:
+12 Days 08 Hours
+
+</h2>
+
+</div>
+
+</section>
+
+<!-- FORM -->
+
+<div class="form-container">
+
+<div class="progress-bar">
+
+<div class="progress" id="progress"></div>
+
+</div>
+
+<form id="admissionForm">
+
+<!-- STEP 1 -->
+
+<div class="form-step active">
+
+<h2>Personal Details</h2>
+
+<br>
+
+<div class="input-group">
+
+<label>Full Name</label>
+
+<input type="text"
+placeholder="Enter your name"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Email Address</label>
+
+<input type="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Phone Number</label>
+
+<input type="tel"
+placeholder="Enter phone number"
+required>
+
+</div>
+
+<div class="button-group">
+
+<div></div>
+
+<button type="button"
+onclick="nextStep()">
+
+Next
+
+</button>
+
+</div>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div class="form-step">
+
+<h2>Education Details</h2>
+
+<br>
+
+<div class="input-group">
+
+<label>12th Percentage</label>
+
+<input type="number"
+placeholder="Enter percentage">
+
+</div>
+
+<div class="input-group">
+
+<label>School Name</label>
+
+<input type="text"
+placeholder="Enter school name">
+
+</div>
+
+<div class="input-group">
+
+<label>Upload Marksheet</label>
+
+<input type="file">
+
+</div>
+
+<div class="button-group">
+
+<button type="button"
+onclick="prevStep()">
+
+Previous
+
+</button>
+
+<button type="button"
+onclick="nextStep()">
+
+Next
+
+</button>
+
+</div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="form-step">
+
+<h2>Course Selection</h2>
+
+<br>
+
+<div class="input-group">
+
+<label>Select Course</label>
+
+<select>
+
+<option>CSE</option>
+<option>AI & Data Science</option>
+<option>ECE</option>
+<option>Mechanical</option>
+<option>MBA</option>
+<option>Cyber Security</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Preferred Campus</label>
+
+<select>
+
+<option>Chennai</option>
+<option>Bangalore</option>
+<option>Hyderabad</option>
+
+</select>
+
+</div>
+
+<div class="button-group">
+
+<button type="button"
+onclick="prevStep()">
+
+Previous
+
+</button>
+
+<button type="button"
+onclick="nextStep()">
+
+Next
+
+</button>
+
+</div>
+
+</div>
+
+<!-- STEP 4 -->
+
+<div class="form-step">
+
+<h2>Final Submission</h2>
+
+<br>
+
+<div class="input-group">
+
+<label>Student ID</label>
+
+<input type="text"
+value="GENZ2026-1045"
+readonly>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+<input type="checkbox"
+required>
+
+I agree to the terms & conditions.
+
+</label>
+
+</div>
+
+<div class="button-group">
+
+<button type="button"
+onclick="prevStep()">
+
+Previous
+
+</button>
+
+<button type="submit">
+
+Submit Application
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- SCHOLARSHIP -->
+
+<section class="scholarship-section">
+
+<h1 style="margin-bottom:50px;">
+
+Scholarship Programs
+
+</h1>
+
+<div class="scholarship-grid">
+
+<div class="scholarship-card">
+
+<i class="fa-solid fa-award"></i>
+
+<h2>Merit Scholarship</h2>
+
+<p>
+Scholarship for high academic achievers.
+</p>
+
+</div>
+
+<div class="scholarship-card">
+
+<i class="fa-solid fa-futbol"></i>
+
+<h2>Sports Scholarship</h2>
+
+<p>
+Support for talented sports students.
+</p>
+
+</div>
+
+<div class="scholarship-card">
+
+<i class="fa-solid fa-robot"></i>
+
+<h2>AI Excellence</h2>
+
+<p>
+Special support for AI innovators.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SUCCESS POPUP -->
+
+<div class="popup"
+id="popup">
+
+<h1>🎉 Application Submitted</h1>
+
+<p>
+Welcome to GENZ COLLEGE
+</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>GENZ COLLEGE</h2>
+
+<p>
+Dream Big. Achieve Bigger 🚀
+</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* ===================================================== */
+/* MULTI STEP FORM */
+/* ===================================================== */
+
+const steps =
+document.querySelectorAll(".form-step");
+
+const progress =
+document.getElementById("progress");
+
+let currentStep = 0;
+
+function showStep(index){
+
+steps.forEach((step,i)=>{
+
+step.classList.toggle(
+"active",
+i === index
+);
+
+});
+
+progress.style.width =
+((index + 1) / steps.length) * 100 + "%";
+
+}
+
+function nextStep(){
+
+if(currentStep < steps.length - 1){
+
+currentStep++;
+
+showStep(currentStep);
+
+}
+
+}
+
+function prevStep(){
+
+if(currentStep > 0){
+
+currentStep--;
+
+showStep(currentStep);
+
+}
+
+}
+
+/* ===================================================== */
+/* FORM SUBMIT */
+/* ===================================================== */
+
+document.getElementById(
+"admissionForm"
+).addEventListener("submit",function(e){
+
+e.preventDefault();
+
+document.getElementById(
+"popup"
+).style.display = "block";
+
+});
+
+/* ===================================================== */
+/* COUNTDOWN TIMER */
+/* ===================================================== */
+
+let days = 12;
+let hours = 8;
+
+setInterval(()=>{
+
+hours--;
+
+if(hours < 0){
+
+days--;
+hours = 23;
+
+}
+
+document.getElementById(
+"countdown"
+).innerHTML =
+`Admissions Closing In:
+${days} Days ${hours} Hours`;
+
+},3600000);
+
+</script>
+
+</body>
+
+</html>

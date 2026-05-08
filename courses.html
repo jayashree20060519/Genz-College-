@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Courses | GENZ COLLEGE</title>
+
+<!-- GOOGLE FONT -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- FONT AWESOME -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ===================================================== */
+/* GLOBAL */
+/* ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:black;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* ===================================================== */
+/* VIDEO BACKGROUND */
+/* ===================================================== */
+
+.bg-video{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:-2;
+}
+
+.overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.75);
+
+    z-index:-1;
+}
+
+/* ===================================================== */
+/* NAVBAR */
+/* ===================================================== */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+
+    width:100%;
+
+    padding:20px 50px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    z-index:999;
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:25px;
+}
+
+.nav-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* HERO SECTION */
+/* ===================================================== */
+
+.hero{
+
+    height:70vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:20px;
+}
+
+.hero h1{
+
+    font-size:75px;
+
+    margin-bottom:20px;
+
+    animation:fadeIn 1.5s ease;
+}
+
+.hero p{
+
+    font-size:20px;
+
+    color:#ddd;
+
+    max-width:800px;
+}
+
+/* ===================================================== */
+/* SEARCH BAR */
+/* ===================================================== */
+
+.search-box{
+
+    text-align:center;
+
+    margin-top:-50px;
+
+    margin-bottom:70px;
+}
+
+.search-box input{
+
+    width:60%;
+
+    padding:18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    font-size:16px;
+}
+
+/* ===================================================== */
+/* COURSE SECTION */
+/* ===================================================== */
+
+.course-section{
+
+    padding:50px;
+}
+
+.section-title{
+
+    font-size:45px;
+
+    margin-bottom:40px;
+
+    text-align:center;
+}
+
+.course-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.course-card{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    transition:0.4s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.course-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 25px rgba(255,255,255,0.2);
+}
+
+.course-card i{
+
+    font-size:45px;
+
+    color:#00d4ff;
+
+    margin-bottom:20px;
+}
+
+.course-card h2{
+
+    margin-bottom:15px;
+}
+
+.course-card p{
+
+    color:#ddd;
+
+    line-height:1.7;
+}
+
+.apply-btn{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+    45deg,
+    #6a11cb,
+    #2575fc
+    );
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.apply-btn:hover{
+
+    transform:scale(1.05);
+}
+
+/* ===================================================== */
+/* POPULAR COURSES */
+/* ===================================================== */
+
+.popular-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+}
+
+.popular-section h1{
+
+    font-size:50px;
+
+    margin-bottom:50px;
+}
+
+.popular-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.popular-card{
+
+    background:linear-gradient(
+    45deg,
+    rgba(106,17,203,0.4),
+    rgba(37,117,252,0.4)
+    );
+
+    padding:40px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.popular-card:hover{
+
+    transform:scale(1.05);
+}
+
+.popular-card h2{
+
+    margin-bottom:15px;
+}
+
+/* ===================================================== */
+/* STATS */
+/* ===================================================== */
+
+.stats-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+}
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:30px;
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,0.08);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(10px);
+}
+
+.stat-card h1{
+
+    font-size:50px;
+
+    color:#00d4ff;
+
+    margin-bottom:10px;
+}
+
+/* ===================================================== */
+/* RECRUITERS */
+/* ===================================================== */
+
+.recruiter-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+}
+
+.recruiter-section h1{
+
+    font-size:50px;
+
+    margin-bottom:50px;
+}
+
+.recruiters{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+}
+
+.recruiter-box{
+
+    background:rgba(255,255,255,0.08);
+
+    padding:25px 40px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(10px);
+
+    font-size:22px;
+
+    transition:0.3s;
+}
+
+.recruiter-box:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+/* ===================================================== */
+/* CAREER SECTION */
+/* ===================================================== */
+
+.career-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+}
+
+.career-box{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:50px;
+
+    border-radius:25px;
+
+    max-width:800px;
+
+    margin:auto;
+}
+
+.career-box h1{
+
+    margin-bottom:20px;
+
+    font-size:40px;
+}
+
+.career-box p{
+
+    color:#ddd;
+
+    line-height:1.8;
+}
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+footer{
+
+    padding:30px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(10px);
+}
+
+.social-icons{
+
+    margin-top:15px;
+}
+
+.social-icons i{
+
+    margin:0 10px;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.social-icons i:hover{
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* ANIMATION */
+/* ===================================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+
+}
+
+/* ===================================================== */
+/* MOBILE RESPONSIVE */
+/* ===================================================== */
+
+@media(max-width:768px){
+
+.navbar{
+
+    flex-direction:column;
+
+    gap:15px;
+
+    padding:20px;
+}
+
+.nav-links{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+}
+
+.hero h1{
+
+    font-size:45px;
+}
+
+.hero p{
+
+    font-size:16px;
+}
+
+.search-box input{
+
+    width:90%;
+}
+
+.section-title,
+.popular-section h1,
+.recruiter-section h1{
+
+    font-size:35px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+
+<video autoplay muted loop playsinline class="bg-video">
+
+<source src="college-video.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+
+GENZ COLLEGE
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="courses.html">COURSES</a>
+<a href="admission.html">ADMISSION</a>
+<a href="contact.html">CONTACT</a>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Explore Your Future Career</h1>
+
+<p>
+
+Choose from futuristic programs designed
+to build innovation, leadership, and
+career-ready skills for Gen Z students.
+
+</p>
+
+</section>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input type="text"
+placeholder="Search Courses...">
+
+</div>
+
+<!-- COURSES -->
+
+<section class="course-section">
+
+<h1 class="section-title">
+Our Courses
+</h1>
+
+<div class="course-grid">
+
+<div class="course-card">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<h2>CSE</h2>
+
+<p>
+Computer Science & Engineering with
+AI-driven learning and coding labs.
+</p>
+
+<a href="admission.html"
+class="apply-btn">
+
+Apply Now
+
+</a>
+
+</div>
+
+<div class="course-card">
+
+<i class="fa-solid fa-robot"></i>
+
+<h2>AI & Data Science</h2>
+
+<p>
+Future-ready AI technologies,
+machine learning and analytics.
+</p>
+
+<a href="admission.html"
+class="apply-btn">
+
+Apply Now
+
+</a>
+
+</div>
+
+<div class="course-card">
+
+<i class="fa-solid fa-satellite-dish"></i>
+
+<h2>ECE</h2>
+
+<p>
+Modern communication systems,
+electronics and embedded technology.
+</p>
+
+<a href="admission.html"
+class="apply-btn">
+
+Apply Now
+
+</a>
+
+</div>
+
+<div class="course-card">
+
+<i class="fa-solid fa-gear"></i>
+
+<h2>Mechanical</h2>
+
+<p>
+Advanced mechanical systems,
+robotics and industrial engineering.
+</p>
+
+<a href="admission.html"
+class="apply-btn">
+
+Apply Now
+
+</a>
+
+</div>
+
+<div class="course-card">
+
+<i class="fa-solid fa-business-time"></i>
+
+<h2>MBA</h2>
+
+<p>
+Leadership, entrepreneurship and
+business management studies.
+</p>
+
+<a href="admission.html"
+class="apply-btn">
+
+Apply Now
+
+</a>
+
+</div>
+
+<div class="course-card">
+
+<i class="fa-solid fa-flask"></i>
+
+<h2>Biotechnology</h2>
+
+<p>
+Research-oriented biological science
+and healthcare innovation.
+</p>
+
+<a href="admission.html"
+class="apply-btn">
+
+Apply Now
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- POPULAR COURSES -->
+
+<section class="popular-section">
+
+<h1>Popular Courses</h1>
+
+<div class="popular-grid">
+
+<div class="popular-card">
+
+<h2>🤖 Artificial Intelligence</h2>
+
+<p>
+One of the fastest growing careers worldwide.
+</p>
+
+</div>
+
+<div class="popular-card">
+
+<h2>💻 Cyber Security</h2>
+
+<p>
+Protecting the future digital world.
+</p>
+
+</div>
+
+<div class="popular-card">
+
+<h2>🚀 Robotics Engineering</h2>
+
+<p>
+Innovation meets futuristic automation.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats-section">
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h1>120+</h1>
+
+<p>Courses</p>
+
+</div>
+
+<div class="stat-card">
+
+<h1>50+</h1>
+
+<p>Labs</p>
+
+</div>
+
+<div class="stat-card">
+
+<h1>100+</h1>
+
+<p>Faculty Members</p>
+
+</div>
+
+<div class="stat-card">
+
+<h1>95%</h1>
+
+<p>Placement Rate</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- RECRUITERS -->
+
+<section class="recruiter-section">
+
+<h1>Top Recruiters</h1>
+
+<div class="recruiters">
+
+<div class="recruiter-box">Google</div>
+<div class="recruiter-box">Microsoft</div>
+<div class="recruiter-box">Infosys</div>
+<div class="recruiter-box">TCS</div>
+<div class="recruiter-box">Amazon</div>
+<div class="recruiter-box">Wipro</div>
+
+</div>
+
+</section>
+
+<!-- CAREER SECTION -->
+
+<section class="career-section">
+
+<div class="career-box">
+
+<h1>Not Sure What To Choose?</h1>
+
+<p>
+
+Our GenZ AI Career Guidance System helps
+students discover the best career path
+based on interests, future demand,
+and innovation trends.
+
+</p>
+
+<a href="admission.html"
+class="apply-btn">
+
+Get Started
+
+</a>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>GENZ COLLEGE</h2>
+
+<p>
+Dream Big. Achieve Bigger 🚀
+</p>
+
+<div class="social-icons">
+
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-linkedin"></i>
+<i class="fa-brands fa-github"></i>
+<i class="fa-brands fa-youtube"></i>
+
+</div>
+
+<p style="margin-top:20px;">
+
+© 2026 GENZ COLLEGE
+
+</p>
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Contact | GENZ COLLEGE</title>
+
+<!-- GOOGLE FONT -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- FONT AWESOME -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ===================================================== */
+/* GLOBAL */
+/* ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:black;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* ===================================================== */
+/* VIDEO BACKGROUND */
+/* ===================================================== */
+
+.bg-video{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:-2;
+}
+
+.overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.75);
+
+    z-index:-1;
+}
+
+/* ===================================================== */
+/* NAVBAR */
+/* ===================================================== */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+
+    width:100%;
+
+    padding:20px 50px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    z-index:999;
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:700;
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:25px;
+}
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:white;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* HERO */
+/* ===================================================== */
+
+.hero{
+
+    padding-top:150px;
+
+    text-align:center;
+
+    padding-bottom:70px;
+}
+
+.hero h1{
+
+    font-size:65px;
+
+    margin-bottom:15px;
+}
+
+.hero p{
+
+    color:#ddd;
+
+    font-size:18px;
+}
+
+/* ===================================================== */
+/* CONTACT CARDS */
+/* ===================================================== */
+
+.contact-section{
+
+    padding:50px;
+}
+
+.contact-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.contact-card{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:35px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    transition:0.4s;
+}
+
+.contact-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 25px rgba(255,255,255,0.2);
+}
+
+.contact-card i{
+
+    font-size:45px;
+
+    color:#00d4ff;
+
+    margin-bottom:20px;
+}
+
+.contact-card h2{
+
+    margin-bottom:10px;
+}
+
+.contact-card p{
+
+    color:#ddd;
+}
+
+/* ===================================================== */
+/* CONTACT FORM */
+/* ===================================================== */
+
+.form-section{
+
+    padding:80px 50px;
+}
+
+.form-container{
+
+    max-width:850px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    padding:45px;
+
+    border-radius:25px;
+}
+
+.form-container h1{
+
+    text-align:center;
+
+    margin-bottom:40px;
+}
+
+.input-group{
+
+    margin-bottom:25px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+}
+
+.input-group input,
+.input-group textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.1);
+
+    color:white;
+}
+
+.input-group textarea{
+
+    resize:none;
+
+    height:150px;
+}
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:35px;
+
+    background:linear-gradient(
+    45deg,
+    #6a11cb,
+    #2575fc
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.03);
+}
+
+/* ===================================================== */
+/* FAQ */
+/* ===================================================== */
+
+.faq-section{
+
+    padding:80px 50px;
+}
+
+.faq-section h1{
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+    font-size:45px;
+}
+
+.faq-box{
+
+    max-width:900px;
+
+    margin:auto;
+}
+
+.faq-item{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+}
+
+.faq-item h3{
+
+    margin-bottom:10px;
+}
+
+.faq-item p{
+
+    color:#ddd;
+}
+
+/* ===================================================== */
+/* SUPPORT SECTION */
+/* ===================================================== */
+
+.support-section{
+
+    padding:80px 50px;
+
+    text-align:center;
+}
+
+.support-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.support-card{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.support-card:hover{
+
+    transform:translateY(-10px);
+}
+
+.support-card i{
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* TIMING */
+/* ===================================================== */
+
+.timing-section{
+
+    padding:80px 50px;
+
+    text-align:center;
+}
+
+.timing-box{
+
+    display:inline-block;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:35px 50px;
+
+    border-radius:25px;
+}
+
+.timing-box h2{
+
+    margin-bottom:15px;
+}
+
+/* ===================================================== */
+/* SOCIAL MEDIA */
+/* ===================================================== */
+
+.social-section{
+
+    padding:80px 50px;
+
+    text-align:center;
+}
+
+.social-section h1{
+
+    margin-bottom:40px;
+
+    font-size:45px;
+}
+
+.social-icons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+}
+
+.social-icons a{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    font-size:28px;
+
+    transition:0.4s;
+
+    text-decoration:none;
+}
+
+.social-icons a:hover{
+
+    transform:translateY(-10px);
+
+    background:#00d4ff;
+}
+
+/* ===================================================== */
+/* CHAT BUTTON */
+/* ===================================================== */
+
+.chat-button{
+
+    position:fixed;
+
+    bottom:25px;
+
+    right:25px;
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+    45deg,
+    #6a11cb,
+    #2575fc
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    box-shadow:0 0 20px rgba(106,17,203,0.7);
+
+    z-index:999;
+}
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+footer{
+
+    padding:30px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.05);
+}
+
+/* ===================================================== */
+/* MOBILE */
+/* ===================================================== */
+
+@media(max-width:768px){
+
+.navbar{
+
+    flex-direction:column;
+
+    gap:15px;
+
+    padding:20px;
+}
+
+.nav-links{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+}
+
+.hero h1{
+
+    font-size:42px;
+}
+
+.form-container{
+
+    padding:25px;
+}
+
+.faq-section h1,
+.social-section h1{
+
+    font-size:35px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- VIDEO -->
+
+<video autoplay muted loop playsinline class="bg-video">
+
+<source src="college-video.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+
+GENZ COLLEGE
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="courses.html">COURSES</a>
+<a href="admission.html">ADMISSION</a>
+<a href="contact.html">CONTACT</a>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Contact Us</h1>
+
+<p>
+
+We are here to help you build your future.
+
+</p>
+
+</section>
+
+<!-- CONTACT CARDS -->
+
+<section class="contact-section">
+
+<div class="contact-grid">
+
+<div class="contact-card">
+
+<i class="fa-solid fa-phone"></i>
+
+<h2>Phone</h2>
+
+<p>
++91 98765 43210
+</p>
+
+</div>
+
+<div class="contact-card">
+
+<i class="fa-solid fa-envelope"></i>
+
+<h2>Email</h2>
+
+<p>
+genzcollege@gmail.com
+</p>
+
+</div>
+
+<div class="contact-card">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>Admission Help</h2>
+
+<p>
+Support for admission & applications.
+</p>
+
+</div>
+
+<div class="contact-card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h2>24/7 Support</h2>
+
+<p>
+Our support team is always available.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT FORM -->
+
+<section class="form-section">
+
+<div class="form-container">
+
+<h1>Send Us A Message</h1>
+
+<form>
+
+<div class="input-group">
+
+<label>Full Name</label>
+
+<input type="text"
+placeholder="Enter your name">
+
+</div>
+
+<div class="input-group">
+
+<label>Email Address</label>
+
+<input type="email"
+placeholder="Enter your email">
+
+</div>
+
+<div class="input-group">
+
+<label>Subject</label>
+
+<input type="text"
+placeholder="Enter subject">
+
+</div>
+
+<div class="input-group">
+
+<label>Message</label>
+
+<textarea placeholder="Write your message..."></textarea>
+
+</div>
+
+<button type="submit">
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-section">
+
+<h1>Frequently Asked Questions</h1>
+
+<div class="faq-box">
+
+<div class="faq-item">
+
+<h3>How can I apply for admission?</h3>
+
+<p>
+
+You can apply through our online admission portal.
+
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>Does the college provide placement support?</h3>
+
+<p>
+
+Yes, we provide placement assistance with top companies.
+
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>Are hostel facilities available?</h3>
+
+<p>
+
+Yes, separate hostel facilities are available for students.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section class="support-section">
+
+<h1 style="margin-bottom:50px;">
+
+Student Support Services
+
+</h1>
+
+<div class="support-grid">
+
+<div class="support-card">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<h2>AI Learning Labs</h2>
+
+<p>
+
+Advanced AI powered practical labs.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<i class="fa-solid fa-briefcase"></i>
+
+<h2>Placement Training</h2>
+
+<p>
+
+Career guidance and interview preparation.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<i class="fa-solid fa-book-open"></i>
+
+<h2>Digital Library</h2>
+
+<p>
+
+24/7 access to digital learning resources.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMING -->
+
+<section class="timing-section">
+
+<div class="timing-box">
+
+<h2>Campus Timing</h2>
+
+<p>
+
+Monday - Friday : 9:00 AM - 5:00 PM
+
+<br><br>
+
+Saturday : 9:00 AM - 1:00 PM
+
+</p>
+
+</div>
+
+</section>
+
+<!-- SOCIAL -->
+
+<section class="social-section">
+
+<h1>Follow Us</h1>
+
+<div class="social-icons">
+
+<a href="#">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-linkedin"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-github"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</section>
+
+<!-- CHAT BUTTON -->
+
+<div class="chat-button">
+
+💬
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>GENZ COLLEGE</h2>
+
+<p>
+
+Dream Big. Achieve Bigger 🚀
+
+</p>
+
+</footer>
+
+</body>
+
+</html>

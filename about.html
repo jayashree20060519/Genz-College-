@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About | GENZ COLLEGE</title>
+
+<!-- GOOGLE FONT -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- FONT AWESOME -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ===================================================== */
+/* GLOBAL */
+/* ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:black;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* ===================================================== */
+/* BACKGROUND VIDEO */
+/* ===================================================== */
+
+.bg-video{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:-2;
+}
+
+.overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.75);
+
+    z-index:-1;
+}
+
+/* ===================================================== */
+/* NAVBAR */
+/* ===================================================== */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+
+    width:100%;
+
+    padding:20px 50px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    z-index:999;
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:25px;
+}
+
+.nav-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* HERO SECTION */
+/* ===================================================== */
+
+.about-hero{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:20px;
+}
+
+.about-hero h1{
+
+    font-size:80px;
+
+    letter-spacing:5px;
+
+    margin-bottom:20px;
+
+    animation:fadeIn 1.5s ease;
+}
+
+.about-hero p{
+
+    max-width:850px;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#ddd;
+}
+
+/* ===================================================== */
+/* MISSION SECTION */
+/* ===================================================== */
+
+.mission-section{
+
+    padding:100px 50px;
+}
+
+.mission-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.mission-card{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:20px;
+
+    padding:40px;
+
+    text-align:center;
+
+    transition:0.4s;
+}
+
+.mission-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 25px rgba(255,255,255,0.2);
+}
+
+.mission-card i{
+
+    font-size:45px;
+
+    margin-bottom:20px;
+
+    color:#00d4ff;
+}
+
+.mission-card h2{
+
+    margin-bottom:15px;
+}
+
+/* ===================================================== */
+/* TIMELINE */
+/* ===================================================== */
+
+.timeline-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+}
+
+.timeline-section h1{
+
+    font-size:50px;
+
+    margin-bottom:60px;
+}
+
+.timeline{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:30px;
+}
+
+.timeline-box{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:30px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.timeline-box:hover{
+
+    transform:translateX(10px);
+
+    box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+.timeline-box h2{
+
+    color:#00d4ff;
+
+    margin-bottom:10px;
+}
+
+/* ===================================================== */
+/* CAMPUS HIGHLIGHTS */
+/* ===================================================== */
+
+.highlight-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+}
+
+.highlight-section h1{
+
+    font-size:50px;
+
+    margin-bottom:50px;
+}
+
+.highlight-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.highlight-card{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.highlight-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+.highlight-card i{
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* ACHIEVEMENTS */
+/* ===================================================== */
+
+.achievement-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+}
+
+.achievement-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:30px;
+}
+
+.achievement-card{
+
+    background:linear-gradient(
+    45deg,
+    rgba(106,17,203,0.4),
+    rgba(37,117,252,0.4)
+    );
+
+    padding:40px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.achievement-card:hover{
+
+    transform:scale(1.05);
+}
+
+.achievement-card h2{
+
+    font-size:50px;
+
+    color:#00d4ff;
+
+    margin-bottom:10px;
+}
+
+/* ===================================================== */
+/* DIRECTOR MESSAGE */
+/* ===================================================== */
+
+.director-section{
+
+    padding:100px 50px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:50px;
+}
+
+.director-img img{
+
+    width:320px;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+.director-content{
+
+    max-width:600px;
+}
+
+.director-content h1{
+
+    font-size:45px;
+
+    margin-bottom:20px;
+}
+
+.director-content p{
+
+    line-height:1.8;
+
+    color:#ddd;
+}
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+footer{
+
+    padding:30px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(10px);
+}
+
+.social-icons{
+
+    margin-top:15px;
+}
+
+.social-icons i{
+
+    margin:0 10px;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.social-icons i:hover{
+
+    color:#00d4ff;
+}
+
+/* ===================================================== */
+/* ANIMATIONS */
+/* ===================================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+
+}
+
+/* ===================================================== */
+/* MOBILE RESPONSIVE */
+/* ===================================================== */
+
+@media(max-width:768px){
+
+.navbar{
+
+    flex-direction:column;
+
+    gap:15px;
+
+    padding:20px;
+}
+
+.nav-links{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+}
+
+.about-hero h1{
+
+    font-size:45px;
+}
+
+.about-hero p{
+
+    font-size:16px;
+}
+
+.timeline-section h1,
+.highlight-section h1,
+.director-content h1{
+
+    font-size:35px;
+}
+
+.director-section{
+
+    text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+
+<video autoplay muted loop playsinline class="bg-video">
+
+<source src="college-video.mp4"
+type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+GENZ COLLEGE
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="courses.html">COURSES</a>
+<a href="admission.html">ADMISSION</a>
+<a href="contact.html">CONTACT</a>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="about-hero">
+
+<h1>ABOUT GENZ COLLEGE</h1>
+
+<p>
+
+GenZ College is a futuristic educational institution
+focused on innovation, technology, creativity,
+and leadership. We empower students with
+industry-ready skills, AI-driven learning,
+modern infrastructure, and real-world opportunities
+to build the leaders of tomorrow.
+
+</p>
+
+</section>
+
+<!-- MISSION -->
+
+<section class="mission-section">
+
+<div class="mission-grid">
+
+<div class="mission-card">
+
+<i class="fa-solid fa-bullseye"></i>
+
+<h2>Our Mission</h2>
+
+<p>
+To empower students through futuristic learning,
+innovation, and practical education.
+</p>
+
+</div>
+
+<div class="mission-card">
+
+<i class="fa-solid fa-eye"></i>
+
+<h2>Our Vision</h2>
+
+<p>
+To become a globally recognized modern institution
+for next-generation education.
+</p>
+
+</div>
+
+<div class="mission-card">
+
+<i class="fa-solid fa-star"></i>
+
+<h2>Core Values</h2>
+
+<p>
+Leadership, creativity, discipline,
+technology, and student success.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section class="timeline-section">
+
+<h1>Our Journey</h1>
+
+<div class="timeline">
+
+<div class="timeline-box">
+
+<h2>2022</h2>
+
+<p>
+GenZ College was founded with a futuristic vision.
+</p>
+
+</div>
+
+<div class="timeline-box">
+
+<h2>2023</h2>
+
+<p>
+Launched AI Labs and Smart Digital Classrooms.
+</p>
+
+</div>
+
+<div class="timeline-box">
+
+<h2>2024</h2>
+
+<p>
+Received A++ Certification for excellence.
+</p>
+
+</div>
+
+<div class="timeline-box">
+
+<h2>2025</h2>
+
+<p>
+Expanded global partnerships and placements.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CAMPUS HIGHLIGHTS -->
+
+<section class="highlight-section">
+
+<h1>Campus Highlights</h1>
+
+<div class="highlight-grid">
+
+<div class="highlight-card">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<h2>Smart Labs</h2>
+
+<p>
+AI-powered coding and innovation labs.
+</p>
+
+</div>
+
+<div class="highlight-card">
+
+<i class="fa-solid fa-book"></i>
+
+<h2>Digital Library</h2>
+
+<p>
+Modern digital learning resources and research hub.
+</p>
+
+</div>
+
+<div class="highlight-card">
+
+<i class="fa-solid fa-trophy"></i>
+
+<h2>Sports Arena</h2>
+
+<p>
+Advanced indoor and outdoor sports facilities.
+</p>
+
+</div>
+
+<div class="highlight-card">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<h2>Innovation Hub</h2>
+
+<p>
+Creative environment for startups and projects.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section class="achievement-section">
+
+<div class="achievement-grid">
+
+<div class="achievement-card">
+
+<h2>95%</h2>
+
+<p>Placement Success</p>
+
+</div>
+
+<div class="achievement-card">
+
+<h2>#1</h2>
+
+<p>Emerging College</p>
+
+</div>
+
+<div class="achievement-card">
+
+<h2>5000+</h2>
+
+<p>Students</p>
+
+</div>
+
+<div class="achievement-card">
+
+<h2>120+</h2>
+
+<p>Courses</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DIRECTOR MESSAGE -->
+
+<section class="director-section">
+
+<div class="director-img">
+
+<img src="director.jpg"
+alt="Director">
+
+</div>
+
+<div class="director-content">
+
+<h1>Director's Message</h1>
+
+<p>
+
+"At GenZ College, we believe education is not just
+about classrooms — it is about innovation,
+leadership, confidence, and transforming dreams
+into reality. Our mission is to create future-ready
+leaders who can thrive in the modern digital world."
+
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>GENZ COLLEGE</h2>
+
+<p>
+Dream Big. Achieve Bigger 🚀
+</p>
+
+<div class="social-icons">
+
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-linkedin"></i>
+<i class="fa-brands fa-github"></i>
+<i class="fa-brands fa-youtube"></i>
+
+</div>
+
+<p style="margin-top:20px;">
+© 2026 GENZ COLLEGE
+</p>
+
+</footer>
+
+</body>
+
+</html>
